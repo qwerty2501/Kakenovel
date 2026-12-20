@@ -2,8 +2,9 @@
 edition = "2024"
 resolver = "3"
 
-members = ["crates/components","crates/rope"]
+members = ["crates/components", "crates/rope"]
 
 
 [workspace.dependencies]
 gpui-kit = "1.0.0"
+rope = { path = "crates/rope" }
