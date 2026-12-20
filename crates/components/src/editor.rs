@@ -1,4 +1,5 @@
 use gpui_kit::AppContext;
+use rope::Rope;
 
 pub struct Editor {
     editor: gpui_kit::Entity<gpui_kit::component::input::EditorState>,
@@ -36,7 +37,7 @@ impl gpui_kit::component::input::InputHighlighter for NovelHighlighter {
     fn update(
         &mut self,
         edit: Option<gpui_kit::base::input::InputEdit>,
-        text: &rope::Rope,
+        text: &Rope,
         folding: bool,
         window: &mut gpui_kit::Window,
         cx: &mut gpui_kit::prelude::Context<gpui_kit::base::input::EditorState>,
@@ -50,7 +51,7 @@ impl gpui_kit::component::input::InputHighlighter for NovelHighlighter {
     ) -> Vec<(std::ops::Range<usize>, gpui_kit::HighlightStyle)> {
         unimplemented!()
     }
-    fn fold_ranges(&self, text: &rope::Rope) -> Vec<gpui_kit::base::input::FoldRange> {
+    fn fold_ranges(&self, text: &Rope) -> Vec<gpui_kit::base::input::FoldRange> {
         vec![]
     }
 }
