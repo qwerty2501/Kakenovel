@@ -1,11 +1,11 @@
-use gpui_kit::AppContext;
+use gpui_kit::{AppContext, ParentElement, Styled, div, px, rgb};
 use rope::Rope;
 
-pub struct Editor {
+pub struct NovelEditor {
     editor: gpui_kit::Entity<gpui_kit::component::input::EditorState>,
 }
 
-impl Editor {
+impl NovelEditor {
     pub fn new(
         window: &mut gpui_kit::Window,
         cx: &mut gpui_kit::prelude::Context<gpui_kit::component::input::EditorState>,
@@ -18,13 +18,32 @@ impl Editor {
     }
 }
 
-impl gpui_kit::Render for Editor {
+impl gpui_kit::Render for NovelEditor {
     fn render(
         &mut self,
         _: &mut gpui_kit::Window,
         _: &mut gpui_kit::prelude::Context<Self>,
     ) -> impl gpui_kit::prelude::IntoElement {
-        gpui_kit::component::input::Editor::new(&self.editor)
+        div()
+            .flex()
+            .flex_row()
+            .size_full()
+            .child(
+                div()
+                    .w_full()
+                    .h_full()
+                    .border_r_1()
+                    .border_color(rgb(0xd4d4d8))
+                    .child(gpui_kit::component::input::Editor::new(&self.editor)),
+            )
+            .child(
+                div()
+                    .w_full()
+                    .h_full()
+                    .bg(rgb(0xfafaf9))
+                    .text_color(rgb(0x1c1917))
+                    .p(px(24.)),
+            )
     }
 }
 

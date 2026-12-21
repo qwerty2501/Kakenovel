@@ -1,3 +1,3 @@
-mod editor;
+mod novel_editor;
 
-pub use editor::*;
+pub use novel_editor::*;
