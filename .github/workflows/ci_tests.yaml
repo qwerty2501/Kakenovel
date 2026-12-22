@@ -8,6 +8,7 @@ jobs:
       - uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
+      - run : sudo apt-get update && sudo apt-get install -y --no-install-recommends libfontconfig1-dev pkg-config
       - run: scripts/lint/lint_rust.sh
 
   rust-test:
@@ -17,6 +18,7 @@ jobs:
       - uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
+      - run : sudo apt-get update && sudo apt-get install -y --no-install-recommends libfontconfig1-dev pkg-config
       - run: scripts/test/test_rust.sh
 env:
   CARGO_TERM_COLOR: always
